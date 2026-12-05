@@ -35,6 +35,8 @@ static const char KERNEL_SU_RC[] =
     "\n"
     "on post-fs-data\n"
     "    start logd\n"
+    "    exec u:r:" KERNEL_SU_DOMAIN ":s0 root -- " KSUD_PATH " resetprop -n -d ro.bpf.kver_override\n"
+    "    exec u:r:" KERNEL_SU_DOMAIN ":s0 root -- /data/adb/ksu/bin/resetprop -n -d ro.bpf.kver_override\n"
     // We should wait for the post-fs-data finish
     "    exec u:r:" KERNEL_SU_DOMAIN ":s0 root -- " KSUD_PATH " post-fs-data\n"
     "\n"
